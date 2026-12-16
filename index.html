@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --bg:#101010;
@@ -48,7 +49,33 @@ nav{
   border-radius:3px;font-size:12px;transition:.2s
 }
 .nav-cta:hover{background:var(--accent);color:#111;border-color:var(--accent)}
-.hero{padding:100px 0 65px}
+
+/* Главный блок с размытым фоном MacBook */
+.hero{
+  padding:100px 0 65px;
+  position:relative;
+  isolation:isolate;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1800&q=85');
+  background-size:cover;
+  background-position:center;
+  filter:blur(5px);
+  transform:scale(1.03);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(10,10,10,.94),rgba(10,10,10,.76));
+}
+.hero > *{position:relative}
+
 .kicker{
   color:var(--accent);font-size:11px;
   text-transform:uppercase;letter-spacing:3px;
@@ -161,6 +188,7 @@ h2{
 .contact p{color:var(--muted);margin:25px auto;max-width:450px;line-height:1.8}
 footer{border-top:1px solid var(--line);padding:28px 0;color:#777;font-size:11px}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
 @media(max-width:700px){
   .navlinks{display:none}
   nav{height:66px}
@@ -180,160 +208,155 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#777;font-size:11px
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <div class="container">
-  <nav>
-   <a class="logo" href="#">NOIR<span>.</span></a>
-   <div class="navlinks">
-    <a href="#services">УСЛУГИ</a>
-    <a href="#work">РАБОТЫ</a>
-    <a href="#process">ПРОЦЕСС</a>
-   </div>
-   <a class="nav-cta" href="https://t.me/aristocrats72">ОБСУДИТЬ ПРОЕКТ ↗</a>
-  </nav>
- </div>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">NOIR<span>.</span></a>
+      <div class="navlinks">
+        <a href="#services">УСЛУГИ</a>
+        <a href="#work">РАБОТЫ</a>
+        <a href="#process">ПРОЦЕСС</a>
+      </div>
+      <a class="nav-cta" href="https://t.me/aristocrats72">ОБСУДИТЬ ПРОЕКТ ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 <div class="container">
- <div class="hero">
-  <div class="kicker">Digital design / Web development</div>
-  <h1>ЦИФРОВОЙ<br>МИР. <em>ТВОИ</em><br>ПРАВИЛА.</h1>
-  <div class="hero-bottom">
-   <p>Создаю сайты с характером. От лаконичных сайтов-визиток до современных digital-проектов. Дизайн, разработка и вайбкодинг — под задачи твоего бизнеса.</p>
-   <a class="button" href="https://t.me/aristocrats72">СОЗДАТЬ ПРОЕКТ ↗</a>
+  <div class="hero">
+    <div class="kicker">Digital design / Web development</div>
+    <h1>ЦИФРОВОЙ<br>МИР. <em>ТВОИ</em><br>ПРАВИЛА.</h1>
+    <div class="hero-bottom">
+      <p>Создаю сайты с характером. От лаконичных сайтов-визиток до современных digital-проектов. Дизайн, разработка и вайбкодинг — под задачи твоего бизнеса.</p>
+      <a class="button" href="https://t.me/aristocrats72">СОЗДАТЬ ПРОЕКТ ↗</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1800&q=85" alt="Современная минималистичная архитектура">
+      <div class="image-number">01 / DIGITAL EXPERIENCE</div>
+      <div class="image-caption">DESIGNED TO MAKE AN IMPRESSION</div>
+    </div>
   </div>
-  <div class="hero-image">
-   <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1800&q=85" alt="Современная минималистичная архитектура">
-   <div class="image-number">01 / DIGITAL EXPERIENCE</div>
-   <div class="image-caption">DESIGNED TO MAKE AN IMPRESSION</div>
-  </div>
- </div>
 </div>
 
 <section id="services">
- <div class="container">
-  <div class="section-top">
-   <div>
-    <div class="section-label">01 / WHAT I DO</div>
-    <h2>ЧТО Я<br>СОЗДАЮ.</h2>
-   </div>
-   <p class="section-description">Каждый проект начинается с идеи. Моя задача — превратить её в стильный и удобный цифровой продукт.</p>
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">01 / WHAT I DO</div>
+        <h2>ЧТО Я<br>СОЗДАЮ.</h2>
+      </div>
+      <p class="section-description">Каждый проект начинается с идеи. Моя задача — превратить её в стильный и удобный цифровой продукт.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <small>01 — PRESENTATION</small>
+        <h3>Сайт-визитка</h3>
+        <p>Стильная презентация компании, специалиста или личного бренда. Всё важное — на одной странице.</p>
+      </div>
+      <div class="service">
+        <small>02 — LANDING PAGE</small>
+        <h3>Лендинг</h3>
+        <p>Страница для конкретной услуги или продукта с понятной структурой и формой заявок.</p>
+      </div>
+      <div class="service">
+        <small>03 — VIBE CODING</small>
+        <h3>Вайбкодинг</h3>
+        <p>Создание цифровых продуктов с помощью AI-инструментов и ручной доработки кода.</p>
+      </div>
+    </div>
   </div>
-  <div class="services">
-   <div class="service">
-    <small>01 — PRESENTATION</small>
-    <h3>Сайт-визитка</h3>
-    <p>Стильная презентация компании, специалиста или личного бренда. Всё важное — на одной странице.</p>
-   </div>
-   <div class="service">
-    <small>02 — LANDING PAGE</small>
-    <h3>Лендинг</h3>
-    <p>Страница для конкретной услуги или продукта с понятной структурой и формой заявок.</p>
-   </div>
-   <div class="service">
-    <small>03 — VIBE CODING</small>
-    <h3>Вайбкодинг</h3>
-    <p>Создание цифровых продуктов с помощью AI-инструментов и ручной доработки кода.</p>
-   </div>
-   <div class="service">
-    <small>04 — WEB DEVELOPMENT</small>
-    <h3>Сайты под ключ</h3>
-    <p>От идеи и структуры до готового сайта, размещённого в интернете.</p>
-   </div>
-  </div>
- </div>
 </section>
 
 <section id="work">
- <div class="container">
-  <div class="section-top">
-   <div>
-    <div class="section-label">02 / SELECTED WORKS</div>
-    <h2>ИЗБРАННЫЕ<br>ПРОЕКТЫ.</h2>
-   </div>
-   <p class="section-description">Несколько направлений визуального и функционального веб-дизайна.</p>
-  </div>
-  <div class="project-grid">
-   <article class="project-card">
-    <a href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">
-     <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85" alt="Современный жилой дом">
-    </a>
-    <div class="project-info">
-     <small>01 / DEMO PROJECT</small>
-     <h3>МастерДом — услуги для дома</h3>
-     <p>Демонстрационный сайт для сферы сантехнических услуг. Адаптивная страница и форма заявок.</p>
-     <a class="project-link" href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">СМОТРЕТЬ ПРОЕКТ ↗</a>
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">02 / SELECTED WORKS</div>
+        <h2>ИЗБРАННЫЕ<br>ПРОЕКТЫ.</h2>
+      </div>
+      <p class="section-description">Несколько направлений визуального и функционального веб-дизайна.</p>
     </div>
-   </article>
-   <article class="project-card project-secondary">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Современный офис и рабочее пространство">
-    <div class="project-info">
-     <small>02 / CREATIVE DIRECTION</small>
-     <h3>Digital эстетика</h3>
-     <p>Концепция визуального стиля и подачи цифрового продукта.</p>
-     <span class="project-link">КОНЦЕПТ-ДИЗАЙН</span>
+    <div class="project-grid">
+      <article class="project-card">
+        <a href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85" alt="Современный жилой дом">
+        </a>
+        <div class="project-info">
+          <small>01 / DEMO PROJECT</small>
+          <h3>МастерДом — услуги для дома</h3>
+          <p>Демонстрационный сайт для сферы сантехнических услуг. Адаптивная страница и форма заявок.</p>
+          <a class="project-link" href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">СМОТРЕТЬ ПРОЕКТ ↗</a>
+        </div>
+      </article>
+      <article class="project-card project-secondary">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Современный офис и рабочее пространство">
+        <div class="project-info">
+          <small>02 / CREATIVE DIRECTION</small>
+          <h3>Digital эстетика</h3>
+          <p>Концепция визуального стиля и подачи цифрового продукта.</p>
+          <span class="project-link">КОНЦЕПТ-ДИЗАЙН</span>
+        </div>
+      </article>
     </div>
-   </article>
   </div>
- </div>
 </section>
 
 <section id="process">
- <div class="container">
-  <div class="section-top">
-   <div>
-    <div class="section-label">03 / THE PROCESS</div>
-    <h2>ОТ ИДЕИ<br>К РЕЗУЛЬТАТУ.</h2>
-   </div>
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">03 / THE PROCESS</div>
+        <h2>ОТ ИДЕИ<br>К РЕЗУЛЬТАТУ.</h2>
+      </div>
+    </div>
+    <div class="process">
+      <div class="process-item">
+        <span>01 / BRIEF</span>
+        <h3>Погружение</h3>
+        <p>Обсуждаем задачу, аудиторию, стиль и цели будущего сайта.</p>
+      </div>
+      <div class="process-item">
+        <span>02 / BUILD</span>
+        <h3>Создание</h3>
+        <p>Разрабатываем структуру, визуальную концепцию и функциональность.</p>
+      </div>
+      <div class="process-item">
+        <span>03 / LAUNCH</span>
+        <h3>Запуск</h3>
+        <p>Проверяем работу на устройствах и публикуем готовый проект.</p>
+      </div>
+    </div>
   </div>
-  <div class="process">
-   <div class="process-item">
-    <span>01 / BRIEF</span>
-    <h3>Погружение</h3>
-    <p>Обсуждаем задачу, аудиторию, стиль и цели будущего сайта.</p>
-   </div>
-   <div class="process-item">
-    <span>02 / BUILD</span>
-    <h3>Создание</h3>
-    <p>Разрабатываем структуру, визуальную концепцию и функциональность.</p>
-   </div>
-   <div class="process-item">
-    <span>03 / LAUNCH</span>
-    <h3>Запуск</h3>
-    <p>Проверяем работу на устройствах и публикуем готовый проект.</p>
-   </div>
-  </div>
- </div>
 </section>
 
 <div class="manifesto">
- <div class="container">
-  <div class="section-label">LESS, BUT BETTER</div>
-  <h2>ХОРОШИЙ ДИЗАЙН НЕ НУЖДАЕТСЯ В ОБЪЯСНЕНИЯХ.</h2>
-  <p>Он привлекает внимание, формирует доверие и помогает бизнесу говорить с клиентом на одном языке.</p>
-  <a class="button" href="https://t.me/aristocrats72">ОБСУДИТЬ МОЙ ПРОЕКТ ↗</a>
- </div>
+  <div class="container">
+    <div class="section-label">LESS, BUT BETTER</div>
+    <h2>ХОРОШИЙ ДИЗАЙН НЕ НУЖДАЕТСЯ В ОБЪЯСНЕНИЯХ.</h2>
+    <p>Он привлекает внимание, формирует доверие и помогает бизнесу говорить с клиентом на одном языке.</p>
+    <a class="button" href="https://t.me/aristocrats72">ОБСУДИТЬ МОЙ ПРОЕКТ ↗</a>
+  </div>
 </div>
 
 <section class="contact">
- <div class="container">
-  <div class="section-label">04 / LET'S TALK</div>
-  <h2>ЕСТЬ ИДЕЯ?<br>СОЗДАДИМ.</h2>
-  <p>Расскажи о своём бизнесе. Обсудим сайт-визитку, лендинг или идею для нового цифрового продукта.</p>
-  <a class="button" href="https://t.me/aristocrats72">НАПИСАТЬ В TELEGRAM ↗</a>
- </div>
+  <div class="container">
+    <div class="section-label">04 / LET'S TALK</div>
+    <h2>ЕСТЬ ИДЕЯ?<br>СОЗДАДИМ.</h2>
+    <p>Расскажи о своём бизнесе. Обсудим сайт-визитку, лендинг или идею для нового цифрового продукта.</p>
+    <a class="button" href="https://t.me/aristocrats72">НАПИСАТЬ В TELEGRAM ↗</a>
+  </div>
 </section>
 </main>
 
 <footer>
- <div class="container footer-inner">
-  <span>NOIR DIGITAL — WEB DESIGN & DEVELOPMENT</span>
-  <span>TELEGRAM: @aristocrats72</span>
-  <span>© 2026</span>
- </div>
+  <div class="container footer-inner">
+    <span>NOIR DIGITAL — WEB DESIGN & DEVELOPMENT</span>
+    <span>TELEGRAM: @aristocrats72</span>
+    <span>© 2026</span>
+  </div>
 </footer>
 </body>
 </html>
