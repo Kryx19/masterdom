@@ -1,194 +1,331 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Создание современных сайтов для малого бизнеса. Сайты услуг, формы заявок и адаптация под телефоны.">
-  <title>Создание сайтов для бизнеса | Мои проекты</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #172033;
-      background: #f5f7fb;
-      line-height: 1.6;
-    }
-    a { text-decoration: none; }
-    .container { width: min(1100px, 92%); margin: auto; }
-    header {
-      background: #101c35;
-      color: white;
-      padding: 20px 0;
-    }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-    .logo { font-size: 22px; font-weight: bold; }
-    .hero {
-      background: linear-gradient(135deg, #14294c, #2468b5);
-      color: white;
-      padding: 85px 0;
-    }
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 54px);
-      line-height: 1.15;
-      max-width: 750px;
-      margin: 0 0 20px;
-    }
-    .hero p { font-size: 19px; max-width: 650px; color: #e2ecfb; }
-    .btn {
-      display: inline-block;
-      background: #20a66a;
-      color: white;
-      padding: 14px 23px;
-      border-radius: 9px;
-      font-weight: bold;
-      margin-top: 15px;
-    }
-    .btn:hover { opacity: .9; }
-    section { padding: 65px 0; }
-    h2 { font-size: 32px; margin: 0 0 25px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 5px 22px #1720330c;
-    }
-    .card h3 { margin-top: 0; }
-    .project {
-      background: white;
-      border-radius: 16px;
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 30px;
-      align-items: center;
-    }
-    .project-preview {
-      background: #e7eef8;
-      border-radius: 12px;
-      padding: 35px 20px;
-      text-align: center;
-      color: #18365e;
-      font-size: 25px;
-      font-weight: bold;
-    }
-    .contact {
-      background: #14294c;
-      color: white;
-      text-align: center;
-    }
-    .contact p { color: #dce7f6; }
-    footer {
-      background: #101c35;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 22px;
-      font-size: 14px;
-    }
-    @media (max-width: 650px) {
-      .hero { padding: 60px 0; }
-      .project { grid-template-columns: 1fr; }
-      section { padding: 48px 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Создание современных сайтов для бизнеса. Разработка сайтов под ключ.">
+<title>WebCraft — сайты для вашего бизнеса</title>
+<style>
+:root {
+  --bg:#080d19;
+  --panel:#111a2b;
+  --text:#f4f7ff;
+  --muted:#9ba9c2;
+  --blue:#5685ff;
+  --cyan:#49d7e8;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:min(1120px,90%); margin:auto; }
+header {
+  position:sticky; top:0; z-index:10;
+  background:rgba(8,13,25,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #ffffff12;
+}
+nav {
+  min-height:76px;
+  display:flex; align-items:center;
+  justify-content:space-between; gap:20px;
+}
+.logo { font-size:23px; font-weight:800; letter-spacing:-1px; }
+.logo span { color:var(--cyan); }
+.navlinks { display:flex; gap:28px; color:var(--muted); font-size:14px; }
+.navlinks a:hover { color:white; }
+.btn {
+  display:inline-flex; justify-content:center; align-items:center;
+  padding:13px 21px; border-radius:10px;
+  background:linear-gradient(110deg,var(--blue),#735bff);
+  color:white; font-weight:700; font-size:14px;
+  box-shadow:0 8px 28px #5685ff35;
+  transition:.2s;
+}
+.btn:hover { transform:translateY(-2px); }
+.btn-outline {
+  background:transparent; border:1px solid #ffffff35;
+  box-shadow:none;
+}
+.hero { padding:100px 0 85px; overflow:hidden; }
+.hero-grid {
+  display:grid; grid-template-columns:1.1fr .9fr;
+  align-items:center; gap:55px;
+}
+.eyebrow {
+  color:var(--cyan); font-size:12px;
+  font-weight:800; letter-spacing:2px;
+  text-transform:uppercase;
+}
+h1 {
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.06; letter-spacing:-2.5px;
+  margin:18px 0;
+}
+.gradient {
+  background:linear-gradient(90deg,#6e9aff,#5be1e5);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p { color:var(--muted); font-size:18px; max-width:570px; }
+.actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:28px; }
+.hero-note { margin-top:28px; color:#8291aa; font-size:13px; }
+.visual {
+  position:relative; padding:20px;
+  border:1px solid #ffffff1a; border-radius:22px;
+  background:linear-gradient(145deg,#182743,#101727);
+  box-shadow:0 30px 90px #0008;
+}
+.visual-top { display:flex; gap:7px; padding-bottom:17px; }
+.dot { width:9px; height:9px; border-radius:50%; background:#71809b; }
+.mock {
+  background:#f4f7fc; color:#17243b;
+  border-radius:12px; padding:24px;
+  min-height:300px;
+}
+.mock-label { font-size:11px; color:#6782ad; font-weight:bold; }
+.mock h3 { font-size:27px; line-height:1.15; margin:12px 0; }
+.mock p { color:#65738a; font-size:12px; }
+.mock-button {
+  display:inline-block; background:#3975e8; color:white;
+  padding:9px 14px; border-radius:6px; font-size:11px;
+  margin-top:8px;
+}
+.mock-bottom {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px;
+}
+.mock-tile {
+  background:#e5ecf8; border-radius:8px; padding:13px;
+  font-size:11px; font-weight:bold;
+}
+section { padding:78px 0; }
+.section-head { max-width:650px; margin-bottom:35px; }
+h2 { font-size:clamp(29px,4vw,42px); line-height:1.15; margin:10px 0 14px; }
+.section-head p,.muted { color:var(--muted); }
+.cards {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+}
+.card {
+  padding:26px; border-radius:16px;
+  background:var(--panel); border:1px solid #ffffff12;
+}
+.card-icon {
+  width:46px; height:46px; display:grid; place-items:center;
+  background:#5685ff20; border-radius:12px;
+  font-size:22px; margin-bottom:18px;
+}
+.card h3 { margin:0 0 9px; font-size:19px; }
+.card p { color:var(--muted); font-size:14px; margin:0; }
+.project-section { background:#0d1525; }
+.project {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:35px; align-items:center;
+  padding:28px; border:1px solid #ffffff15;
+  border-radius:20px; background:#121d31;
+}
+.project-preview {
+  min-height:310px; border-radius:13px; padding:22px;
+  background:linear-gradient(140deg,#dcecff,#a9c9f6);
+  color:#17345b; display:flex; flex-direction:column;
+  justify-content:space-between;
+}
+.preview-brand { font-size:13px; font-weight:800; letter-spacing:2px; }
+.preview-title { font-size:34px; line-height:1.1; font-weight:800; max-width:280px; }
+.preview-line { height:7px; width:70%; background:#739bd0; border-radius:10px; }
+.preview-button {
+  background:#245da9; color:white; padding:9px 13px;
+  border-radius:6px; display:inline-block; font-size:11px;
+  width:max-content;
+}
+.project h3 { font-size:26px; margin:10px 0; }
+.project p { color:var(--muted); }
+.tag {
+  display:inline-block; padding:6px 10px; border-radius:20px;
+  background:#5685ff20; color:#9dbaff; font-size:11px;
+  margin:3px 4px 3px 0;
+}
+.steps {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+}
+.step-number { color:var(--cyan); font-size:30px; font-weight:800; }
+.contact {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#1a3764 0%,#0b1424 65%);
+}
+.contact p { color:var(--muted); max-width:550px; margin:0 auto 20px; }
+footer {
+  border-top:1px solid #ffffff15;
+  padding:25px 0; color:#7e8ca5; font-size:13px;
+}
+.footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+@media(max-width:760px) {
+  .navlinks { display:none; }
+  .hero { padding:65px 0; }
+  .hero-grid,.project { grid-template-columns:1fr; }
+  .cards,.steps { grid-template-columns:1fr; }
+  section { padding:58px 0; }
+  .visual { margin-top:10px; }
+  .project { padding:17px; }
+  .project-preview { min-height:260px; }
+}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="container nav">
-    <div class="logo">Мои сайты</div>
-    <a class="btn" href="https://t.me/aristocrats72">Связаться</a>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">WEB<span>CRAFT.</span></a>
+      <div class="navlinks">
+        <a href="#services">Услуги</a>
+        <a href="#projects">Работы</a>
+        <a href="#process">Этапы</a>
+      </div>
+      <a class="btn" href="https://t.me/aristocrats72">Связаться</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="container">
-      <h1>Создаю сайты, которые помогают бизнесу находить клиентов</h1>
-      <p>Современные сайты для мастеров, небольших компаний и сферы услуг. Удобный просмотр с телефона, информация об услугах и форма заявок.</p>
-      <a class="btn" href="https://t.me/aristocrats72">Обсудить создание сайта</a>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Разработка сайтов для бизнеса</div>
+      <h1>Ваш бизнес заслуживает <span class="gradient">сильного сайта</span></h1>
+      <p>Создаю современные сайты для мастеров, предпринимателей и небольших компаний. Помогаю представить услуги в интернете и получать обращения клиентов.</p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/aristocrats72">Обсудить проект →</a>
+        <a class="btn btn-outline" href="#projects">Посмотреть работу</a>
+      </div>
+      <div class="hero-note">Дизайн · Мобильная версия · Формы заявок</div>
     </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2>Что я предлагаю</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Сайты для услуг</h3>
-          <p>Страницы для сантехников, электриков, ремонтных мастеров и других специалистов.</p>
-        </div>
-        <div class="card">
-          <h3>Адаптация под телефон</h3>
-          <p>Сайт удобно открывается на смартфонах, планшетах и компьютерах.</p>
-        </div>
-        <div class="card">
-          <h3>Приём заявок</h3>
-          <p>Формы обратной связи, чтобы посетители могли оставить заявку на услугу.</p>
+    <div class="visual">
+      <div class="visual-top">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="mock">
+        <div class="mock-label">ВАШ БИЗНЕС В ИНТЕРНЕТЕ</div>
+        <h3>Сайт, который работает на вас</h3>
+        <p>Расскажите клиентам о своих услугах, покажите преимущества и принимайте заявки.</p>
+        <span class="mock-button">Оставить заявку</span>
+        <div class="mock-bottom">
+          <div class="mock-tile">01<br>Ваши услуги</div>
+          <div class="mock-tile">02<br>Связь с вами</div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section style="background:#eaf0f8">
-    <div class="container">
-      <h2>Пример моей работы</h2>
-      <div class="project">
-        <div class="project-preview">
-          МАСТЕРДОМ
-          <p style="font-size:15px;font-weight:normal">Пример сайта сантехнических услуг</p>
-        </div>
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Что я делаю</div>
+      <h2>Сайты для реальных задач бизнеса</h2>
+      <p>Не просто красивая страница, а понятная презентация вашей компании для потенциальных клиентов.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">✦</div>
+        <h3>Сайты услуг</h3>
+        <p>Для сантехников, электриков, ремонтных бригад, мастеров и небольших компаний.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▣</div>
+        <h3>Современный дизайн</h3>
+        <p>Аккуратная структура, выразительные блоки и удобная навигация.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">↗</div>
+        <h3>Приём заявок</h3>
+        <p>Формы обратной связи, кнопки звонка и переходы в мессенджеры.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="project-section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Портфолио</div>
+      <h2>Пример выполненного проекта</h2>
+      <p>Посмотрите, как может выглядеть сайт для компании из сферы услуг.</p>
+    </div>
+    <div class="project">
+      <div class="project-preview">
+        <div class="preview-brand">МАСТЕРДОМ</div>
         <div>
-          <h3>Сайт для сантехнической компании</h3>
-          <p>Учебный демонстрационный проект. На сайте есть описание услуг, информация для клиентов и работающая форма отправки заявок.</p>
-          <a class="btn" href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">Открыть сайт</a>
+          <div class="preview-title">Сантехнические услуги</div>
+          <p style="color:#345477">Решения для дома и вашего комфорта</p>
+          <span class="preview-button">Оставить заявку</span>
         </div>
+        <div class="preview-line"></div>
+      </div>
+      <div>
+        <span class="tag">Демонстрационный проект</span>
+        <h3>МастерДом</h3>
+        <p>Пример сайта сантехнической компании. Есть описание услуг, адаптация под смартфоны и форма отправки заявок.</p>
+        <p>
+          <span class="tag">Адаптивный дизайн</span>
+          <span class="tag">Форма заявок</span>
+          <span class="tag">Публикация в интернете</span>
+        </p>
+        <a class="btn" href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">Открыть проект →</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="container">
-      <h2>Как мы работаем</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>1. Обсуждаем</h3>
-          <p>Вы рассказываете о своём бизнесе и задачах сайта.</p>
-        </div>
-        <div class="card">
-          <h3>2. Создаю</h3>
-          <p>Подготавливаю дизайн и размещаю нужную информацию.</p>
-        </div>
-        <div class="card">
-          <h3>3. Запускаем</h3>
-          <p>Проверяем сайт и публикуем его в интернете.</p>
-        </div>
+<section id="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Как проходит работа</div>
+      <h2>От идеи до готового сайта</h2>
+    </div>
+    <div class="steps">
+      <div class="card">
+        <div class="step-number">01</div>
+        <h3>Обсуждение</h3>
+        <p>Узнаю о вашем бизнесе, услугах и задачах будущего сайта.</p>
+      </div>
+      <div class="card">
+        <div class="step-number">02</div>
+        <h3>Разработка</h3>
+        <p>Создаю структуру, оформление и необходимые функции.</p>
+      </div>
+      <div class="card">
+        <div class="step-number">03</div>
+        <h3>Запуск</h3>
+        <p>Проверяем готовый сайт и публикуем его в интернете.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="contact">
-    <div class="container">
-      <h2>Нужен сайт для вашего бизнеса?</h2>
-      <p>Напишите мне в Telegram. Обсудим вашу задачу и идею сайта.</p>
-      <a class="btn" href="https://t.me/aristocrats72">Написать в Telegram</a>
-    </div>
-  </section>
+<section class="contact">
+  <div class="container">
+    <div class="eyebrow">Есть идея?</div>
+    <h2>Давайте создадим ваш сайт</h2>
+    <p>Расскажите, чем занимается ваш бизнес. Обсудим задачу и возможный вариант сайта.</p>
+    <a class="btn" href="https://t.me/aristocrats72">Написать в Telegram →</a>
+  </div>
+</section>
 </main>
 
 <footer>
-  © 2026. Портфолио веб-разработчика.
+  <div class="container footer-inner">
+    <span>WEBCRAFT. — создание сайтов</span>
+    <span>Связь: @aristocrats72</span>
+    <span>© 2026</span>
+  </div>
 </footer>
 
 </body>
