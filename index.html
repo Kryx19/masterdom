@@ -3,330 +3,337 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Создание современных сайтов для бизнеса. Разработка сайтов под ключ.">
-<title>WebCraft — сайты для вашего бизнеса</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NOIR DIGITAL — создание сайтов-визиток, лендингов и вайбкодинг для бизнеса.">
+<title>NOIR DIGITAL — Сайты с характером</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#080d19;
-  --panel:#111a2b;
-  --text:#f4f7ff;
-  --muted:#9ba9c2;
-  --blue:#5685ff;
-  --cyan:#49d7e8;
+  --bg:#101010;
+  --surface:#191919;
+  --white:#f0f0eb;
+  --muted:#92928c;
+  --line:#30302d;
+  --accent:#c8ff45;
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;
 }
-a { color:inherit; text-decoration:none; }
-.container { width:min(1120px,90%); margin:auto; }
-header {
-  position:sticky; top:0; z-index:10;
-  background:rgba(8,13,25,.88);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid #ffffff12;
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block;object-fit:cover}
+.container{width:min(1200px,90%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#101010ed;backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line)
 }
-nav {
-  min-height:76px;
-  display:flex; align-items:center;
-  justify-content:space-between; gap:20px;
+nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
 }
-.logo { font-size:23px; font-weight:800; letter-spacing:-1px; }
-.logo span { color:var(--cyan); }
-.navlinks { display:flex; gap:28px; color:var(--muted); font-size:14px; }
-.navlinks a:hover { color:white; }
-.btn {
-  display:inline-flex; justify-content:center; align-items:center;
-  padding:13px 21px; border-radius:10px;
-  background:linear-gradient(110deg,var(--blue),#735bff);
-  color:white; font-weight:700; font-size:14px;
-  box-shadow:0 8px 28px #5685ff35;
-  transition:.2s;
+.logo{
+  font-family:Manrope,sans-serif;font-size:21px;
+  font-weight:800;letter-spacing:-1.5px
 }
-.btn:hover { transform:translateY(-2px); }
-.btn-outline {
-  background:transparent; border:1px solid #ffffff35;
-  box-shadow:none;
+.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:30px;color:#aaa;font-size:13px}
+.navlinks a:hover{color:var(--accent)}
+.nav-cta{
+  padding:11px 17px;border:1px solid #555;
+  border-radius:3px;font-size:12px;transition:.2s
 }
-.hero { padding:100px 0 85px; overflow:hidden; }
-.hero-grid {
-  display:grid; grid-template-columns:1.1fr .9fr;
-  align-items:center; gap:55px;
+.nav-cta:hover{background:var(--accent);color:#111;border-color:var(--accent)}
+.hero{padding:100px 0 65px}
+.kicker{
+  color:var(--accent);font-size:11px;
+  text-transform:uppercase;letter-spacing:3px;
+  font-weight:700
 }
-.eyebrow {
-  color:var(--cyan); font-size:12px;
-  font-weight:800; letter-spacing:2px;
-  text-transform:uppercase;
+h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(48px,9vw,112px);
+  line-height:.98;letter-spacing:-7px;
+  font-weight:600;margin:27px 0
 }
-h1 {
-  font-size:clamp(40px,6vw,68px);
-  line-height:1.06; letter-spacing:-2.5px;
-  margin:18px 0;
+h1 em{font-style:normal;color:#777}
+.hero-bottom{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:30px;margin-top:45px
 }
-.gradient {
-  background:linear-gradient(90deg,#6e9aff,#5be1e5);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.hero-bottom p{
+  max-width:440px;color:var(--muted);
+  line-height:1.8;font-size:15px
 }
-.hero p { color:var(--muted); font-size:18px; max-width:570px; }
-.actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:28px; }
-.hero-note { margin-top:28px; color:#8291aa; font-size:13px; }
-.visual {
-  position:relative; padding:20px;
-  border:1px solid #ffffff1a; border-radius:22px;
-  background:linear-gradient(145deg,#182743,#101727);
-  box-shadow:0 30px 90px #0008;
+.button{
+  display:inline-flex;align-items:center;gap:18px;
+  padding:16px 22px;background:var(--accent);
+  color:#101010;font-weight:800;font-size:12px;
+  border-radius:2px;transition:.2s
 }
-.visual-top { display:flex; gap:7px; padding-bottom:17px; }
-.dot { width:9px; height:9px; border-radius:50%; background:#71809b; }
-.mock {
-  background:#f4f7fc; color:#17243b;
-  border-radius:12px; padding:24px;
-  min-height:300px;
+.button:hover{transform:translateY(-3px);background:#e0ff8a}
+.hero-image{
+  height:470px;position:relative;overflow:hidden;
+  margin-top:65px;background:#292929
 }
-.mock-label { font-size:11px; color:#6782ad; font-weight:bold; }
-.mock h3 { font-size:27px; line-height:1.15; margin:12px 0; }
-.mock p { color:#65738a; font-size:12px; }
-.mock-button {
-  display:inline-block; background:#3975e8; color:white;
-  padding:9px 14px; border-radius:6px; font-size:11px;
-  margin-top:8px;
+.hero-image img{height:100%;filter:brightness(.65);transition:transform .8s}
+.hero-image:hover img{transform:scale(1.035)}
+.image-caption{
+  position:absolute;bottom:25px;left:28px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase
 }
-.mock-bottom {
-  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px;
+.image-number{
+  position:absolute;right:28px;top:25px;
+  font-size:11px;color:#ddd
 }
-.mock-tile {
-  background:#e5ecf8; border-radius:8px; padding:13px;
-  font-size:11px; font-weight:bold;
+section{padding:105px 0;border-top:1px solid var(--line)}
+.section-top{
+  display:flex;justify-content:space-between;
+  gap:20px;align-items:end;margin-bottom:45px
 }
-section { padding:78px 0; }
-.section-head { max-width:650px; margin-bottom:35px; }
-h2 { font-size:clamp(29px,4vw,42px); line-height:1.15; margin:10px 0 14px; }
-.section-head p,.muted { color:var(--muted); }
-.cards {
-  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+.section-label{
+  color:var(--accent);font-size:11px;
+  letter-spacing:2px;text-transform:uppercase
 }
-.card {
-  padding:26px; border-radius:16px;
-  background:var(--panel); border:1px solid #ffffff12;
+h2{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(34px,5vw,60px);
+  letter-spacing:-3px;line-height:1.05;
+  font-weight:600;margin:15px 0 0
 }
-.card-icon {
-  width:46px; height:46px; display:grid; place-items:center;
-  background:#5685ff20; border-radius:12px;
-  font-size:22px; margin-bottom:18px;
+.section-description{
+  color:var(--muted);max-width:330px;
+  font-size:14px;line-height:1.8
 }
-.card h3 { margin:0 0 9px; font-size:19px; }
-.card p { color:var(--muted); font-size:14px; margin:0; }
-.project-section { background:#0d1525; }
-.project {
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:35px; align-items:center;
-  padding:28px; border:1px solid #ffffff15;
-  border-radius:20px; background:#121d31;
+.services{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:1px solid var(--line)
 }
-.project-preview {
-  min-height:310px; border-radius:13px; padding:22px;
-  background:linear-gradient(140deg,#dcecff,#a9c9f6);
-  color:#17345b; display:flex; flex-direction:column;
-  justify-content:space-between;
+.service{
+  padding:30px 20px 35px 0;
+  border-bottom:1px solid var(--line);
+  transition:.25s
 }
-.preview-brand { font-size:13px; font-weight:800; letter-spacing:2px; }
-.preview-title { font-size:34px; line-height:1.1; font-weight:800; max-width:280px; }
-.preview-line { height:7px; width:70%; background:#739bd0; border-radius:10px; }
-.preview-button {
-  background:#245da9; color:white; padding:9px 13px;
-  border-radius:6px; display:inline-block; font-size:11px;
-  width:max-content;
+.service:nth-child(odd){border-right:1px solid var(--line)}
+.service:nth-child(even){padding-left:30px}
+.service:hover h3{color:var(--accent)}
+.service small{color:var(--muted);font-size:11px}
+.service h3{
+  font-family:Manrope,sans-serif;font-size:27px;
+  margin:15px 0 8px;transition:.2s
 }
-.project h3 { font-size:26px; margin:10px 0; }
-.project p { color:var(--muted); }
-.tag {
-  display:inline-block; padding:6px 10px; border-radius:20px;
-  background:#5685ff20; color:#9dbaff; font-size:11px;
-  margin:3px 4px 3px 0;
+.service p{color:var(--muted);font-size:13px;max-width:390px;line-height:1.8}
+.project-grid{
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:22px;align-items:start
 }
-.steps {
-  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+.project-card{background:var(--surface);overflow:hidden}
+.project-card img{height:330px;transition:.5s}
+.project-card:hover img{transform:scale(1.035)}
+.project-info{padding:22px}
+.project-info small{color:var(--accent);letter-spacing:1px;font-size:10px}
+.project-info h3{font-size:23px;margin:10px 0}
+.project-info p{color:var(--muted);font-size:13px;line-height:1.7}
+.project-link{
+  display:inline-block;margin-top:10px;
+  font-size:12px;border-bottom:1px solid var(--accent);
+  padding-bottom:5px
 }
-.step-number { color:var(--cyan); font-size:30px; font-weight:800; }
-.contact {
-  text-align:center;
-  background:radial-gradient(ellipse at center,#1a3764 0%,#0b1424 65%);
+.project-secondary{margin-top:75px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.process-item{border-top:1px solid #666;padding-top:20px}
+.process-item span{color:var(--accent);font-size:12px}
+.process-item h3{font-size:20px;margin:24px 0 10px}
+.process-item p{font-size:13px;color:var(--muted);line-height:1.8}
+.manifesto{
+  padding:110px 0;text-align:center;
+  background:#d6d6ce;color:#111
 }
-.contact p { color:var(--muted); max-width:550px; margin:0 auto 20px; }
-footer {
-  border-top:1px solid #ffffff15;
-  padding:25px 0; color:#7e8ca5; font-size:13px;
-}
-.footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-@media(max-width:760px) {
-  .navlinks { display:none; }
-  .hero { padding:65px 0; }
-  .hero-grid,.project { grid-template-columns:1fr; }
-  .cards,.steps { grid-template-columns:1fr; }
-  section { padding:58px 0; }
-  .visual { margin-top:10px; }
-  .project { padding:17px; }
-  .project-preview { min-height:260px; }
+.manifesto h2{max-width:900px;margin:20px auto;font-size:clamp(38px,7vw,76px)}
+.manifesto p{color:#555;max-width:550px;margin:20px auto;line-height:1.8}
+.manifesto .button{background:#111;color:white}
+.contact{text-align:center}
+.contact h2{font-size:clamp(45px,8vw,90px)}
+.contact p{color:var(--muted);margin:25px auto;max-width:450px;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#777;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:700px){
+  .navlinks{display:none}
+  nav{height:66px}
+  .hero{padding:70px 0 45px}
+  h1{letter-spacing:-3px}
+  .hero-bottom,.section-top{align-items:start;flex-direction:column}
+  .hero-image{height:320px;margin-top:40px}
+  section{padding:70px 0}
+  .services{grid-template-columns:1fr}
+  .service:nth-child(odd){border-right:0}
+  .service:nth-child(even){padding-left:0}
+  .project-grid{grid-template-columns:1fr}
+  .project-secondary{margin-top:0}
+  .project-card img{height:260px}
+  .process{grid-template-columns:1fr}
+  .manifesto{padding:75px 0}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#">WEB<span>CRAFT.</span></a>
-      <div class="navlinks">
-        <a href="#services">Услуги</a>
-        <a href="#projects">Работы</a>
-        <a href="#process">Этапы</a>
-      </div>
-      <a class="btn" href="https://t.me/aristocrats72">Связаться</a>
-    </nav>
-  </div>
+ <div class="container">
+  <nav>
+   <a class="logo" href="#">NOIR<span>.</span></a>
+   <div class="navlinks">
+    <a href="#services">УСЛУГИ</a>
+    <a href="#work">РАБОТЫ</a>
+    <a href="#process">ПРОЦЕСС</a>
+   </div>
+   <a class="nav-cta" href="https://t.me/aristocrats72">ОБСУДИТЬ ПРОЕКТ ↗</a>
+  </nav>
+ </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Разработка сайтов для бизнеса</div>
-      <h1>Ваш бизнес заслуживает <span class="gradient">сильного сайта</span></h1>
-      <p>Создаю современные сайты для мастеров, предпринимателей и небольших компаний. Помогаю представить услуги в интернете и получать обращения клиентов.</p>
-      <div class="actions">
-        <a class="btn" href="https://t.me/aristocrats72">Обсудить проект →</a>
-        <a class="btn btn-outline" href="#projects">Посмотреть работу</a>
-      </div>
-      <div class="hero-note">Дизайн · Мобильная версия · Формы заявок</div>
-    </div>
-    <div class="visual">
-      <div class="visual-top">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      </div>
-      <div class="mock">
-        <div class="mock-label">ВАШ БИЗНЕС В ИНТЕРНЕТЕ</div>
-        <h3>Сайт, который работает на вас</h3>
-        <p>Расскажите клиентам о своих услугах, покажите преимущества и принимайте заявки.</p>
-        <span class="mock-button">Оставить заявку</span>
-        <div class="mock-bottom">
-          <div class="mock-tile">01<br>Ваши услуги</div>
-          <div class="mock-tile">02<br>Связь с вами</div>
-        </div>
-      </div>
-    </div>
+<div class="container">
+ <div class="hero">
+  <div class="kicker">Digital design / Web development</div>
+  <h1>ЦИФРОВОЙ<br>МИР. <em>ТВОИ</em><br>ПРАВИЛА.</h1>
+  <div class="hero-bottom">
+   <p>Создаю сайты с характером. От лаконичных сайтов-визиток до современных digital-проектов. Дизайн, разработка и вайбкодинг — под задачи твоего бизнеса.</p>
+   <a class="button" href="https://t.me/aristocrats72">СОЗДАТЬ ПРОЕКТ ↗</a>
   </div>
-</section>
+  <div class="hero-image">
+   <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1800&q=85" alt="Современная минималистичная архитектура">
+   <div class="image-number">01 / DIGITAL EXPERIENCE</div>
+   <div class="image-caption">DESIGNED TO MAKE AN IMPRESSION</div>
+  </div>
+ </div>
+</div>
 
 <section id="services">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Что я делаю</div>
-      <h2>Сайты для реальных задач бизнеса</h2>
-      <p>Не просто красивая страница, а понятная презентация вашей компании для потенциальных клиентов.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <div class="card-icon">✦</div>
-        <h3>Сайты услуг</h3>
-        <p>Для сантехников, электриков, ремонтных бригад, мастеров и небольших компаний.</p>
-      </article>
-      <article class="card">
-        <div class="card-icon">▣</div>
-        <h3>Современный дизайн</h3>
-        <p>Аккуратная структура, выразительные блоки и удобная навигация.</p>
-      </article>
-      <article class="card">
-        <div class="card-icon">↗</div>
-        <h3>Приём заявок</h3>
-        <p>Формы обратной связи, кнопки звонка и переходы в мессенджеры.</p>
-      </article>
-    </div>
+ <div class="container">
+  <div class="section-top">
+   <div>
+    <div class="section-label">01 / WHAT I DO</div>
+    <h2>ЧТО Я<br>СОЗДАЮ.</h2>
+   </div>
+   <p class="section-description">Каждый проект начинается с идеи. Моя задача — превратить её в стильный и удобный цифровой продукт.</p>
   </div>
+  <div class="services">
+   <div class="service">
+    <small>01 — PRESENTATION</small>
+    <h3>Сайт-визитка</h3>
+    <p>Стильная презентация компании, специалиста или личного бренда. Всё важное — на одной странице.</p>
+   </div>
+   <div class="service">
+    <small>02 — LANDING PAGE</small>
+    <h3>Лендинг</h3>
+    <p>Страница для конкретной услуги или продукта с понятной структурой и формой заявок.</p>
+   </div>
+   <div class="service">
+    <small>03 — VIBE CODING</small>
+    <h3>Вайбкодинг</h3>
+    <p>Создание цифровых продуктов с помощью AI-инструментов и ручной доработки кода.</p>
+   </div>
+   <div class="service">
+    <small>04 — WEB DEVELOPMENT</small>
+    <h3>Сайты под ключ</h3>
+    <p>От идеи и структуры до готового сайта, размещённого в интернете.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="project-section" id="projects">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Портфолио</div>
-      <h2>Пример выполненного проекта</h2>
-      <p>Посмотрите, как может выглядеть сайт для компании из сферы услуг.</p>
-    </div>
-    <div class="project">
-      <div class="project-preview">
-        <div class="preview-brand">МАСТЕРДОМ</div>
-        <div>
-          <div class="preview-title">Сантехнические услуги</div>
-          <p style="color:#345477">Решения для дома и вашего комфорта</p>
-          <span class="preview-button">Оставить заявку</span>
-        </div>
-        <div class="preview-line"></div>
-      </div>
-      <div>
-        <span class="tag">Демонстрационный проект</span>
-        <h3>МастерДом</h3>
-        <p>Пример сайта сантехнической компании. Есть описание услуг, адаптация под смартфоны и форма отправки заявок.</p>
-        <p>
-          <span class="tag">Адаптивный дизайн</span>
-          <span class="tag">Форма заявок</span>
-          <span class="tag">Публикация в интернете</span>
-        </p>
-        <a class="btn" href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">Открыть проект →</a>
-      </div>
-    </div>
+<section id="work">
+ <div class="container">
+  <div class="section-top">
+   <div>
+    <div class="section-label">02 / SELECTED WORKS</div>
+    <h2>ИЗБРАННЫЕ<br>ПРОЕКТЫ.</h2>
+   </div>
+   <p class="section-description">Несколько направлений визуального и функционального веб-дизайна.</p>
   </div>
+  <div class="project-grid">
+   <article class="project-card">
+    <a href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">
+     <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85" alt="Современный жилой дом">
+    </a>
+    <div class="project-info">
+     <small>01 / DEMO PROJECT</small>
+     <h3>МастерДом — услуги для дома</h3>
+     <p>Демонстрационный сайт для сферы сантехнических услуг. Адаптивная страница и форма заявок.</p>
+     <a class="project-link" href="https://masterdom.zarubinvalera4.workers.dev" target="_blank" rel="noopener">СМОТРЕТЬ ПРОЕКТ ↗</a>
+    </div>
+   </article>
+   <article class="project-card project-secondary">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Современный офис и рабочее пространство">
+    <div class="project-info">
+     <small>02 / CREATIVE DIRECTION</small>
+     <h3>Digital эстетика</h3>
+     <p>Концепция визуального стиля и подачи цифрового продукта.</p>
+     <span class="project-link">КОНЦЕПТ-ДИЗАЙН</span>
+    </div>
+   </article>
+  </div>
+ </div>
 </section>
 
 <section id="process">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Как проходит работа</div>
-      <h2>От идеи до готового сайта</h2>
-    </div>
-    <div class="steps">
-      <div class="card">
-        <div class="step-number">01</div>
-        <h3>Обсуждение</h3>
-        <p>Узнаю о вашем бизнесе, услугах и задачах будущего сайта.</p>
-      </div>
-      <div class="card">
-        <div class="step-number">02</div>
-        <h3>Разработка</h3>
-        <p>Создаю структуру, оформление и необходимые функции.</p>
-      </div>
-      <div class="card">
-        <div class="step-number">03</div>
-        <h3>Запуск</h3>
-        <p>Проверяем готовый сайт и публикуем его в интернете.</p>
-      </div>
-    </div>
+ <div class="container">
+  <div class="section-top">
+   <div>
+    <div class="section-label">03 / THE PROCESS</div>
+    <h2>ОТ ИДЕИ<br>К РЕЗУЛЬТАТУ.</h2>
+   </div>
   </div>
+  <div class="process">
+   <div class="process-item">
+    <span>01 / BRIEF</span>
+    <h3>Погружение</h3>
+    <p>Обсуждаем задачу, аудиторию, стиль и цели будущего сайта.</p>
+   </div>
+   <div class="process-item">
+    <span>02 / BUILD</span>
+    <h3>Создание</h3>
+    <p>Разрабатываем структуру, визуальную концепцию и функциональность.</p>
+   </div>
+   <div class="process-item">
+    <span>03 / LAUNCH</span>
+    <h3>Запуск</h3>
+    <p>Проверяем работу на устройствах и публикуем готовый проект.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
+<div class="manifesto">
+ <div class="container">
+  <div class="section-label">LESS, BUT BETTER</div>
+  <h2>ХОРОШИЙ ДИЗАЙН НЕ НУЖДАЕТСЯ В ОБЪЯСНЕНИЯХ.</h2>
+  <p>Он привлекает внимание, формирует доверие и помогает бизнесу говорить с клиентом на одном языке.</p>
+  <a class="button" href="https://t.me/aristocrats72">ОБСУДИТЬ МОЙ ПРОЕКТ ↗</a>
+ </div>
+</div>
+
 <section class="contact">
-  <div class="container">
-    <div class="eyebrow">Есть идея?</div>
-    <h2>Давайте создадим ваш сайт</h2>
-    <p>Расскажите, чем занимается ваш бизнес. Обсудим задачу и возможный вариант сайта.</p>
-    <a class="btn" href="https://t.me/aristocrats72">Написать в Telegram →</a>
-  </div>
+ <div class="container">
+  <div class="section-label">04 / LET'S TALK</div>
+  <h2>ЕСТЬ ИДЕЯ?<br>СОЗДАДИМ.</h2>
+  <p>Расскажи о своём бизнесе. Обсудим сайт-визитку, лендинг или идею для нового цифрового продукта.</p>
+  <a class="button" href="https://t.me/aristocrats72">НАПИСАТЬ В TELEGRAM ↗</a>
+ </div>
 </section>
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <span>WEBCRAFT. — создание сайтов</span>
-    <span>Связь: @aristocrats72</span>
-    <span>© 2026</span>
-  </div>
+ <div class="container footer-inner">
+  <span>NOIR DIGITAL — WEB DESIGN & DEVELOPMENT</span>
+  <span>TELEGRAM: @aristocrats72</span>
+  <span>© 2026</span>
+ </div>
 </footer>
-
 </body>
 </html>
